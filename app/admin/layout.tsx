@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
-import { LogOut } from 'lucide-react';
+import { LogOut, Globe } from 'lucide-react';
 
 const navItems = [
   { name: 'Produkte', href: '/admin/products' },
@@ -43,10 +43,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 ))}
               </div>
             </div>
-            <div className="flex items-center">
+            <div className="flex items-center space-x-2">
+              <Link
+                href="/"
+                className="flex items-center space-x-2 bg-gray-100 hover:bg-gray-200 text-darkblue px-3 py-1.5 rounded text-sm transition-colors cursor-pointer"
+              >
+                <Globe size={16} />
+                <span>Zur Website</span>
+              </Link>
               <button
                 onClick={() => signOut({ callbackUrl: '/' })}
-                className="flex items-center space-x-2 bg-darkblue hover:bg-primary text-white px-3 py-1.5 rounded text-sm transition-colors"
+                className="flex items-center space-x-2 bg-darkblue hover:bg-primary text-white px-3 py-1.5 rounded text-sm transition-colors cursor-pointer"
               >
                 <LogOut size={16} />
                 <span>Abmelden</span>

@@ -18,7 +18,7 @@ async function getProducts() {
 export default async function Page() {
     const allProducts = await getProducts();
     const categories = ['Verleihservice'];
-    const products = allProducts.filter((p: any) => categories.includes(p.Kategorie));
+    const products = allProducts.filter((p: any) => categories.includes(p.category));
 
     const images = [
         { src: '/images/rental-service/verleihservice-biergarnitur.png', alt: 'Biergarnitur' },
@@ -40,7 +40,7 @@ export default async function Page() {
                     <h2 className="text-2xl font-semibold mb-4 text-darkblue">Unsere Produkte</h2>
                     <ul className="list-disc list-inside space-y-2">
                         {products.map((product: any, index: number) => (
-                            <li key={index}>{product.Name}</li>
+                            <li key={index}>{product.name}</li>
                         ))}
                     </ul>
                 </div>

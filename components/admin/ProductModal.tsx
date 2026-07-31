@@ -64,7 +64,7 @@ export default function ProductModal({ product, isOpen, onClose }: ProductModalP
       <div className="w-full max-w-lg bg-white rounded-lg shadow-xl overflow-hidden">
         <div className="flex justify-between items-center p-4 bg-primary text-white">
           <h2 className="text-xl font-bold">{product ? 'Produkt bearbeiten' : 'Neues Produkt'}</h2>
-          <button onClick={onClose} className="text-white/80 hover:text-white transition-colors">
+          <button onClick={onClose} className="text-white/80 hover:text-white transition-colors cursor-pointer">
             <X size={24} />
           </button>
         </div>
@@ -133,7 +133,7 @@ export default function ProductModal({ product, isOpen, onClose }: ProductModalP
               <button
                 type="button"
                 onClick={handleDelete}
-                className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition-colors"
+                className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition-colors cursor-pointer"
                 disabled={loading}
               >
                 Löschen
@@ -143,14 +143,14 @@ export default function ProductModal({ product, isOpen, onClose }: ProductModalP
               <button
                 type="button"
                 onClick={onClose}
-                className="border px-4 py-2 rounded hover:bg-gray-100 transition-colors"
+                className="border px-4 py-2 rounded hover:bg-gray-100 transition-colors cursor-pointer"
                 disabled={loading}
               >
                 Abbrechen
               </button>
               <button
                 type="submit"
-                className="bg-darkblue text-white px-4 py-2 rounded hover:bg-blue-800 transition-colors"
+                className="bg-darkblue text-white px-4 py-2 rounded hover:bg-blue-800 transition-colors cursor-pointer"
                 disabled={loading}
               >
                 {loading ? 'Speichern...' : 'Speichern'}

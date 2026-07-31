@@ -18,7 +18,7 @@ async function getProducts() {
 export default async function WeineSektPage() {
     const allProducts = await getProducts();
     const categories = ['Weißweine', 'Rotweine', 'Sekt'];
-    const products = allProducts.filter((p: any) => categories.includes(p.Kategorie));
+    const products = allProducts.filter((p: any) => categories.includes(p.category));
 
     const categoryImages = {
         'Weißweine': 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=800&auto=format&fit=crop',

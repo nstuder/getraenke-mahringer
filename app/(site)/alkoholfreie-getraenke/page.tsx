@@ -18,7 +18,7 @@ async function getProducts() {
 export default async function AlkoholfreieGetraenkePage() {
     const allProducts = await getProducts();
     const categories = ['Alkoholfreie Getränke', 'Säfte', 'Mineralwasser'];
-    const products = allProducts.filter((p: any) => categories.includes(p.Kategorie));
+    const products = allProducts.filter((p: any) => categories.includes(p.category));
 
     const categoryImages = {
         'Alkoholfreie Getränke': 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=800&auto=format&fit=crop',

@@ -103,14 +103,14 @@ export default function CustomerTable() {
         <div className="flex space-x-2">
           <button
             onClick={handleAddClick}
-            className="flex items-center space-x-1 bg-green-600 text-white px-3 py-2 rounded hover:bg-green-700 transition-colors"
+            className="flex items-center space-x-1 bg-green-600 text-white px-3 py-2 rounded hover:bg-green-700 transition-colors cursor-pointer"
           >
             <Plus size={18} />
             <span>Neu</span>
           </button>
           <button
             onClick={() => fileInputRef.current?.click()}
-            className="flex items-center space-x-1 bg-blue-600 text-white px-3 py-2 rounded hover:bg-blue-700 transition-colors"
+            className="flex items-center space-x-1 bg-blue-600 text-white px-3 py-2 rounded hover:bg-blue-700 transition-colors cursor-pointer"
           >
             <FileUp size={18} />
             <span>Import</span>
@@ -124,7 +124,7 @@ export default function CustomerTable() {
           />
           <button
             onClick={handleExportCSV}
-            className="flex items-center space-x-1 bg-gray-600 text-white px-3 py-2 rounded hover:bg-gray-700 transition-colors"
+            className="flex items-center space-x-1 bg-gray-600 text-white px-3 py-2 rounded hover:bg-gray-700 transition-colors cursor-pointer"
           >
             <FileDown size={18} />
             <span>Export CSV</span>
@@ -192,14 +192,14 @@ export default function CustomerTable() {
           <button
             onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
             disabled={currentPage === 1}
-            className="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50"
+            className="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50 cursor-pointer disabled:cursor-default"
           >
             Zurück
           </button>
           <button
             onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
             disabled={currentPage === totalPages}
-            className="ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50"
+            className="ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50 cursor-pointer disabled:cursor-default"
           >
             Weiter
           </button>
@@ -215,7 +215,7 @@ export default function CustomerTable() {
               <button
                 onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                 disabled={currentPage === 1}
-                className="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:opacity-50"
+                className="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:opacity-50 cursor-pointer disabled:cursor-default"
               >
                 <span className="sr-only">Zurück</span>
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -223,7 +223,7 @@ export default function CustomerTable() {
               <button
                 onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                 disabled={currentPage === totalPages}
-                className="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:opacity-50"
+                className="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:opacity-50 cursor-pointer disabled:cursor-default"
               >
                 <span className="sr-only">Weiter</span>
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />

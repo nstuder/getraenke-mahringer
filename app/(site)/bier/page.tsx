@@ -18,7 +18,7 @@ async function getProducts() {
 export default async function BierPage() {
     const allProducts = await getProducts();
     const categories = ['Bier', 'Weizenbier', 'Fassbier'];
-    const products = allProducts.filter((p: any) => categories.includes(p.Kategorie));
+    const products = allProducts.filter((p: any) => categories.includes(p.category));
 
     const categoryImages = {
         'Bier': 'https://images.unsplash.com/photo-1535958636474-b021ee887b13?q=80&w=800&auto=format&fit=crop',

@@ -1,30 +1,24 @@
 import { NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
+import { db } from '@/lib/db';
+import { products } from '@/schema/products';
 
 export async function GET() {
   try {
-    const csvPath = path.join(process.cwd(), 'data', 'products.csv');
-    const fileContent = fs.readFileSync(csvPath, 'utf-8');
+    const allProducts = await db.select().from(products);
     
-    const lines = fileContent.trim().split('\n');
-    const headers = lines[0].split(';');
-    
-    const products = lines.slice(1).map(line => {
-      const values = line.split(';');
-      const product: any = {};
-      headers.forEach((header, index) => {
-        // Only include specified columns and exclude price
-        if (header !== 'Preis') {
-          product[header] = values[index];
-        }
-      });
-      return product;
-    });
+    // Return products directly using database field names
+    const formattedProducts = allProducts.map(p => ({
+      id: p.id.toString(),
+      name: p.name,
+      category: p.category,
+      quantity: p.quantity,
+      brand: p.brand,
+      description: p.description
+    }));
 
-    return NextResponse.json(products);
+    return NextResponse.json(formattedProducts);
   } catch (error) {
-    console.error('Error reading products CSV:', error);
+    console.error('Error loading products from DB:', error);
     return NextResponse.json({ error: 'Failed to load products' }, { status: 500 });
   }
 }

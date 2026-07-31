@@ -2,12 +2,12 @@ import Product from '../molecules/Product';
 import Image from 'next/image';
 
 interface ProductData {
-    Artikelnummer: string;
-    Name: string;
-    Kategorie: string;
-    Verkaufsmenge: string;
-    Marke: string;
-    Beschreibung?: string;
+    id: string;
+    name: string;
+    category: string;
+    quantity: string | null;
+    brand: string | null;
+    description?: string | null;
 }
 
 interface ProductListProps {
@@ -17,7 +17,7 @@ interface ProductListProps {
 
 export default function ProductList({products, categoryImages}: ProductListProps) {
     // Cluster products by category
-    const categories = Array.from(new Set(products.map(p => p.Kategorie)));
+    const categories = Array.from(new Set(products.map(p => p.category)));
 
     return (
         <div className="space-y-5">
@@ -43,14 +43,14 @@ export default function ProductList({products, categoryImages}: ProductListProps
                                 <div
                                     className="columns-1 md:columns-2 lg:columns-3 gap-0 space-y-0 bg-white/60 rounded-lg p-2 sm:p-4 shadow-sm">
                                     {products
-                                        .filter(p => p.Kategorie === category)
+                                        .filter(p => p.category === category)
                                         .map(product => (
-                                            <div key={product.Artikelnummer} className="break-inside-avoid mb-0">
+                                            <div key={product.id} className="break-inside-avoid mb-0">
                                                 <Product
-                                                    name={product.Name}
-                                                    verkaufsmenge={product.Verkaufsmenge}
-                                                    marke={product.Marke}
-                                                    beschreibung={product.Beschreibung}
+                                                    name={product.name}
+                                                    verkaufsmenge={product.quantity || ''}
+                                                    marke={product.brand || ''}
+                                                    beschreibung={product.description || ''}
                                                 />
                                             </div>
                                         ))}

@@ -37,8 +37,11 @@ export default function Footer() {
             </div>
           </div>
         </div>
-        <div className="mt-8 pt-8 border-t border-white/20 text-center">
+        <div className="mt-8 pt-8 border-t border-white/20 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
           <p>&copy; {new Date().getFullYear()} Getränkeervice Mahringer. Alle Rechte vorbehalten.</p>
+          <Link href="/login" className="mt-2 md:mt-0 text-xs text-white/40 hover:text-white transition-colors cursor-pointer">
+            Admin
+          </Link>
         </div>
       </div>
     </footer>
