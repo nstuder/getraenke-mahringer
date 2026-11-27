@@ -15,7 +15,7 @@ services:
       - 'traefik.http.routers.mahringer.tls=true'
       - 'traefik.http.routers.mahringer.tls.certresolver=myresolver'
       - 'traefik.http.middlewares.mahringer.compress=true'
-      - 'traefik.http.middlewares.mahringer.plugin.httpCache.maxTtl=300'
+      - 'traefik.http.routers.mahringer.middlewares=mahringer'
     environment:
       - AUTH_TRUST_HOST=true
       - DATABASE_URL=file:/app/data/database.sqlite
